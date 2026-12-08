@@ -20,7 +20,17 @@
 - **74HC595 Multiplexing:** Drives 4 common-anode 7-segment digits (`3261BS`) using 2 shift registers and 4 NPN transistors (`2SC1815`).
 
 ---
+## 🔀 Firmware Algorithm Flowchart
 
+<img width="892" height="772" alt="image" src="https://github.com/user-attachments/assets/8a1b06d5-8ee0-4f25-adec-9e26fff5a569" />
+
+
+The firmware splits execution into two concurrent paths to maintain flicker-free 7-segment multiplexing alongside deterministic 1-second timing:
+
+- **Main Program (`MAIN`):** Configures I/O ports (`PORTA–PORTD`) and `PORTB` internal pull-ups, sets **Timer0** (`Prescaler 1:64`, preload `TMR0 = 100` for a `10 ms` tick at `4 MHz`), enables interrupts (`T0IE`, `RBIE`, `GIE`), and steps through the 4-phase traffic cycle (`12s/10s → 2s/2s → 10s/12s → 2s/2s`). Inside each phase, `Delay_1s` continuously scans the four 7-segment digits via dual `74HC595` shift registers while polling `RunFlag` and waiting for `Co1s == 1` before decrementing the BCD display digits and phase counter (`Count`).
+- **Interrupt Service Routine (`ISR` — Vector `0x0004`):** Saves `W` and `STATUS` context on entry, services both interrupt sources, and exits via `RETFIE`:
+  - **External Interrupt (`RBIF`):** Captures button state changes on `RB4/RB5`, clears `RBIF`, temporarily masks `RBIE`, and starts a `20 ms` debounce window.
+  - **Internal Timer0 Interrupt (`T0IF`):** Clears `T0IF`, reloads `TMR0 = 100` (`10 ms`), accumulates `100` ticks to assert `Co1s = 1` every `1.00 s` when `RunFlag == 1`, and completes the `20 ms` two-edge debounce filter to toggle `RunFlag` upon button release before re-enabling `RBIE`.
 ## 🖼️ Hardware & Prototype Gallery
 
 ### 1. Schematic Diagram (Proteus 8)
