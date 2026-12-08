@@ -24,7 +24,8 @@
 ## 🖼️ Hardware & Prototype Gallery
 
 ### 1. Schematic Diagram (Proteus 8)
-DAN_ANH_SCHEMATIC_VAO_DAY
+
+<img width="1367" height="891" alt="image" src="https://github.com/user-attachments/assets/0b9ca0a5-dd91-4a8e-a1a5-dc6aa2d2ca1c" />
 
 ### 2. PCB Copper Layout
 DAN_ANH_PCB_LAYOUT_VAO_DAY
