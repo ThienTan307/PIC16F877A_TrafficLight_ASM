@@ -20,7 +20,7 @@
 - **74HC595 Multiplexing:** Drives 4 common-anode 7-segment digits (`3261BS`) using 2 shift registers and 4 NPN transistors (`2SC1815`).
 
 ---
-## 🔀 Firmware Algorithm Flowchart
+## 🔀 Firmware Algorithm MAIN Flowchart
 
 <img width="1093" height="770" alt="image" src="https://github.com/user-attachments/assets/d9bd781f-c915-4df8-82ea-c2f7c84a029c" />
 
