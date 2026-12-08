@@ -1,4 +1,4 @@
-<img width="1367" height="891" alt="image" src="https://github.com/user-attachments/assets/1d53ca80-3a46-47ae-a9fb-f918986bcf05" /><div align="center">
+<div align="center">
 
 # 🚦 PIC16F877A Traffic Light Controller
 
@@ -23,17 +23,20 @@
 
 ## 🖼️ Hardware & Prototype Gallery
 
-### Simulation & PCB Design (Proteus 8)
+### 1. Schematic Diagram (Proteus 8)
+DAN_ANH_SCHEMATIC_VAO_DAY
 
-| Schematic | PCB Layout | 3D View |
-| :---: | :---: | :---: |
-| [<img width="1367" height="891" alt="image" src="https://github.com/user-attachments/assets/2cf924ec-7881-40e2-a693-347ced319e72" />] | [Dán ảnh PCB Layout vào đây] | [Dán ảnh PCB 3D vào đây] |
+### 2. PCB Copper Layout
+DAN_ANH_PCB_LAYOUT_VAO_DAY
 
-### Fabricated Hardware (Etched PCB)
+### 3. 3D Board Visualization
+DAN_ANH_PCB_3D_VAO_DAY
 
-| Top Side (Components & Jumpers) | Bottom Side (Copper Traces & Solder) |
-| :---: | :---: |
-| [Dán ảnh mặt trên mạch thật vào đây] | [Dán ảnh mặt dưới mạch thật vào đây] |
+### 4. Fabricated PCB — Top Side (Components & Jumpers)
+DAN_ANH_MACH_THAT_MAT_TREN_VAO_DAY
+
+### 5. Fabricated PCB — Bottom Side (Copper Traces & Soldering)
+DAN_ANH_MACH_THAT_MAT_DUOI_VAO_DAY
 
 ---
 
