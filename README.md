@@ -4,13 +4,12 @@
 
 **Deterministic Two-Way Traffic Signal & Dual 7-Segment Countdown System in Pure PIC-AS Assembly**
 
-![MCU](https://img.shields.io/badge/MCU-PIC16F877A-00599C?style=for-the-badge&logo=microchip&logoColor=white)
-![Language](https://img.shields.io/badge/Language-PIC--AS%20Assembly-E34F26?style=for-the-badge)
-![EDA](https://img.shields.io/badge/EDA-Proteus%208%20%7C%20MPLAB%20X-2EA44F?style=for-the-badge)
-![Hardware](https://img.shields.io/badge/Hardware-Custom%20Etched%20PCB-8A2BE2?style=for-the-badge)
+<kbd>MCU: PIC16F877A</kbd> &nbsp;
+<kbd>Language: PIC-AS Assembly</kbd> &nbsp;
+<kbd>EDA: Proteus 8 & MPLAB X</kbd> &nbsp;
+<kbd>Hardware: Custom Etched PCB</kbd>
 
 </div>
-
 ---
 
 ## 📌 Overview
