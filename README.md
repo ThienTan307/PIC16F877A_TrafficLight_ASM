@@ -22,15 +22,17 @@
 ---
 ## 🔀 Firmware Algorithm Flowchart
 
-<img width="892" height="772" alt="image" src="https://github.com/user-attachments/assets/8a1b06d5-8ee0-4f25-adec-9e26fff5a569" />
+<img width="1093" height="770" alt="image" src="https://github.com/user-attachments/assets/d9bd781f-c915-4df8-82ea-c2f7c84a029c" />
 
+The `MAIN` routine runs a continuous 24-second, 4-phase traffic cycle timed by **Timer0** interrupts:
 
-The firmware splits execution into two concurrent paths to maintain flicker-free 7-segment multiplexing alongside deterministic 1-second timing:
-
-- **Main Program (`MAIN`):** Configures I/O ports (`PORTA–PORTD`) and `PORTB` internal pull-ups, sets **Timer0** (`Prescaler 1:64`, preload `TMR0 = 100` for a `10 ms` tick at `4 MHz`), enables interrupts (`T0IE`, `RBIE`, `GIE`), and steps through the 4-phase traffic cycle (`12s/10s → 2s/2s → 10s/12s → 2s/2s`). Inside each phase, `Delay_1s` continuously scans the four 7-segment digits via dual `74HC595` shift registers while polling `RunFlag` and waiting for `Co1s == 1` before decrementing the BCD display digits and phase counter (`Count`).
-- **Interrupt Service Routine (`ISR` — Vector `0x0004`):** Saves `W` and `STATUS` context on entry, services both interrupt sources, and exits via `RETFIE`:
-  - **External Interrupt (`RBIF`):** Captures button state changes on `RB4/RB5`, clears `RBIF`, temporarily masks `RBIE`, and starts a `20 ms` debounce window.
-  - **Internal Timer0 Interrupt (`T0IF`):** Clears `T0IF`, reloads `TMR0 = 100` (`10 ms`), accumulates `100` ticks to assert `Co1s = 1` every `1.00 s` when `RunFlag == 1`, and completes the `20 ms` two-edge debounce filter to toggle `RunFlag` upon button release before re-enabling `RBIE`.
+- **Initialization (`Begin`):** Configures I/O ports (`PORTA–PORTD`), sets `OPTION_REG` with a **1:64 Prescaler**, preloads **`TMR0 = 100`** (`10 ms` tick at `4 MHz`), and enables Timer0 and global interrupts (`T0IE`, `GIE`).
+- **4-Phase Traffic Cycle:**
+  - **Phase 1:** Left **RED** (`12s`) – Right **GREEN** (`10s`), sets `Count = 10`.
+  - **Phase 2:** Left **RED** (`2s`) – Right **YELLOW** (`2s`), sets `Count = 2`.
+  - **Phase 3:** Left **GREEN** (`10s`) – Right **RED** (`12s`), sets `Count = 10`.
+  - **Phase 4:** Left **YELLOW** (`2s`) – Right **RED** (`2s`), sets `Count = 2`.
+- **1-Second Hold & Countdown Loop:** Within each phase, `Delay_1s` holds the active traffic lights and scans the 7-segment displays for 1 second before decrementing. If `Count == 0` is **False (`Sai`)**, the loop repeats for the next second; once **True (`Đúng`)**, execution advances to the next phase and wraps from **Phase 4** back to **Phase 1**.
 ## 🖼️ Hardware & Prototype Gallery
 
 ### 1. Schematic Diagram (Proteus 8)
