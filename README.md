@@ -1,4 +1,4 @@
-<div align="center">
+<img width="1367" height="891" alt="image" src="https://github.com/user-attachments/assets/1d53ca80-3a46-47ae-a9fb-f918986bcf05" /><div align="center">
 
 # 🚦 PIC16F877A Traffic Light Controller
 
@@ -27,7 +27,7 @@
 
 | Schematic | PCB Layout | 3D View |
 | :---: | :---: | :---: |
-| [Dán ảnh Schematic vào đây] | [Dán ảnh PCB Layout vào đây] | [Dán ảnh PCB 3D vào đây] |
+| [<img width="1367" height="891" alt="image" src="https://github.com/user-attachments/assets/2cf924ec-7881-40e2-a693-347ced319e72" />] | [Dán ảnh PCB Layout vào đây] | [Dán ảnh PCB 3D vào đây] |
 
 ### Fabricated Hardware (Etched PCB)
 
