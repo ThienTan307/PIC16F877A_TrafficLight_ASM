@@ -33,6 +33,18 @@ The `MAIN` routine runs a continuous 24-second, 4-phase traffic cycle timed by *
   - **Phase 3:** Left **GREEN** (`10s`) – Right **RED** (`12s`), sets `Count = 10`.
   - **Phase 4:** Left **YELLOW** (`2s`) – Right **RED** (`2s`), sets `Count = 2`.
 - **1-Second Hold & Countdown Loop:** Within each phase, `Delay_1s` holds the active traffic lights and scans the 7-segment displays for 1 second before decrementing. If `Count == 0` is **False (`Sai`)**, the loop repeats for the next second; once **True (`Đúng`)**, execution advances to the next phase and wraps from **Phase 4** back to **Phase 1**.
+## ⚡ Interrupt Service Routine (`NGẮT` — Vector `0x0004`)
+<img width="917" height="765" alt="image" src="https://github.com/user-attachments/assets/73621b3c-5b96-4c64-85e9-b1599d9e4b0f" />
+
+The Interrupt Service Routine (`ISR`) handles button debouncing and the **Timer0** timebase independently of the main display loop:
+
+- **Context Saving (`Ngắt 0x0004`):** Saves the `STATUS` and `W` registers immediately upon entering the interrupt vector.
+- **External Interrupt & Debounce Check (`INTF == 0 ?`):** Clears interrupt flags and checks the `20 ms` button debounce window (`Sai` loops until `INTF == 0`; `Đúng` proceeds to the timer check).
+- **Timer0 Reload & Filtering (`TMR0IF == 0 ?`):**
+  - **False (`Sai`):** Bypasses timer processing and jumps directly to context restoration.
+  - **True (`Đúng`):** Clears overflow flag `T0IF = 0`, preloads **`TMR0 = 100`** (`10 ms` tick at `4 MHz`), and executes the `20 ms` button debounce filter.
+- **Run State & 1-Second Timebase (`RunFlag == 1 ?`):** When active (`Đúng`), updates the `1 s` timing reference (`Delay_1s`) before exiting; when paused (`Sai`), skips the 1-second accumulation.
+- **Context Restore & Exit (`RETFIE`):** Restores `W` and `STATUS` registers and executes `RETFIE` to return control to `MAIN` and re-enable global interrupts.
 ## 🖼️ Hardware & Prototype Gallery
 
 ### 1. Schematic Diagram (Proteus 8)
