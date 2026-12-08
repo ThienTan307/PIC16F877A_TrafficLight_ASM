@@ -24,20 +24,20 @@
 ## 🖼️ Hardware & Prototype Gallery
 
 ### 1. Schematic Diagram (Proteus 8)
-
 <img width="1367" height="891" alt="image" src="https://github.com/user-attachments/assets/0b9ca0a5-dd91-4a8e-a1a5-dc6aa2d2ca1c" />
 
 ### 2. PCB Copper Layout
-DAN_ANH_PCB_LAYOUT_VAO_DAY
+<img width="1310" height="850" alt="image" src="https://github.com/user-attachments/assets/a38d0e45-7ac7-422b-8339-e689f789e4c8" />
+
 
 ### 3. 3D Board Visualization
-DAN_ANH_PCB_3D_VAO_DAY
+<img width="1313" height="847" alt="image" src="https://github.com/user-attachments/assets/24edf98c-ce17-4333-8cf5-22bc4240376a" />
 
 ### 4. Fabricated PCB — Top Side (Components & Jumpers)
-DAN_ANH_MACH_THAT_MAT_TREN_VAO_DAY
+<img width="2568" height="1926" alt="image" src="https://github.com/user-attachments/assets/afbc151e-8fd6-4494-a93d-60c171be49fd" />
 
 ### 5. Fabricated PCB — Bottom Side (Copper Traces & Soldering)
-DAN_ANH_MACH_THAT_MAT_DUOI_VAO_DAY
+<img width="2560" height="1916" alt="image" src="https://github.com/user-attachments/assets/6c1e18df-7fb7-428e-99f6-b3e488abd204" />
 
 ---
 
