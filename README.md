@@ -1,97 +1,82 @@
 <div align="center">
 
-# 🚦 Bare-Metal Traffic Light Controller (PIC16F877A)
+# 🚦 PIC16F877A Traffic Light Controller
 
-**Deterministic Two-Way Traffic Signal & Dual 7-Segment Countdown System in Pure PIC-AS Assembly**
+**Two-Way Traffic Signal & Dual 7-Segment Countdown in Pure PIC-AS Assembly**
 
-<kbd>MCU: PIC16F877A</kbd> &nbsp;
+<kbd>MCU: PIC16F877A (4 MHz)</kbd> &nbsp;
 <kbd>Language: PIC-AS Assembly</kbd> &nbsp;
 <kbd>EDA: Proteus 8 & MPLAB X</kbd> &nbsp;
-<kbd>Hardware: Custom Etched PCB</kbd>
+<kbd>PCB: Single-Layer DIY Etched</kbd>
 
 </div>
----
-
-## 📌 Overview
-
-A standalone, bare-metal two-way traffic light controller with dual 2-digit countdown displays, written entirely in **PIC16F877A Assembly (`PIC-AS`)** without external libraries. The system combines a **Timer1 hardware timebase**, **PortB Interrupt-on-Change (`RBIE`)**, **two-edge non-blocking button debouncing**, and **74HC595 serial-to-parallel LED multiplexing**, validated from Proteus simulation to a custom-etched physical PCB.
-
-### ✨ Key Engineering Highlights
-- **Exact 1-Second Hardware Timebase (`Timer1` ISR):** Preloaded with `0xD8F0` at `4 MHz` ($T_{cy} = 1\,\mu\text{s}$) to generate an exact `10 ms` tick (`100 ticks = 1.00 s`), preventing time drift during 7-segment display scanning.
-- **Interrupt-Driven Two-Edge Debouncing (`RBIE` + `Timer1`):** Uses a 4-state FSM (`IDLE` → `PRESS_DEBOUNCE` → `WAIT_RELEASE` → `RELEASE_DEBOUNCE`) with `20 ms` filtering so actions trigger cleanly **upon button release** without freezing LED multiplexing.
-- **Pin-Efficient 4-Digit Multiplexing:** Drives two `3261BS` common-anode 2-digit displays via dual `74HC595` shift registers (`U2`, `U3`) and four `2SC1815` NPN digit-select transistors (`Q1–Q4`).
 
 ---
 
-## 🖼️ Hardware & PCB Gallery
+## ✨ Core Features
 
-### 1. Simulation & PCB Design (Proteus 8)
+- **Timer1 Hardware Timebase:** `10 ms` interrupt tick (`0xD8F0` preload at `4 MHz`), `100 ticks = 1.00 s` exact countdown.
+- **Two-Edge Interrupt Debouncing:** `RBIE` (`RB4/RB5`) + `Timer1` (`20 ms` filter) triggers strictly **on button release** without freezing LED scanning.
+- **74HC595 Multiplexing:** Drives 4 common-anode 7-segment digits (`3261BS`) using 2 shift registers and 4 NPN transistors (`2SC1815`).
 
-| Schematic Capture (`12s` Red / `10s` Green) | PCB Copper Layout & Jumper Routing | 3D Board Visualization |
+---
+
+## 🖼️ Hardware & Prototype Gallery
+
+### Simulation & PCB Design (Proteus 8)
+
+| Schematic | PCB Layout | 3D View |
 | :---: | :---: | :---: |
-| <img src="LINK_ANH_SCHEMATIC" width="100%"/> | <img src="LINK_ANH_PCB_LAYOUT" width="100%"/> | <img src="LINK_ANH_PCB_3D" width="100%"/> |
+| [Dán ảnh Schematic vào đây] | [Dán ảnh PCB Layout vào đây] | [Dán ảnh PCB 3D vào đây] |
 
-### 2. Fabricated Hardware Prototype (DIY Etched PCB)
+### Fabricated Hardware (Etched PCB)
 
-| Top Layer (Component Placement & Jumpers) | Bottom Layer (Etched Copper Traces & Soldering) |
+| Top Side (Components & Jumpers) | Bottom Side (Copper Traces & Solder) |
 | :---: | :---: |
-| <img src="LINK_ANH_MACH_THAT_TOP" width="100%"/> | <img src="LINK_ANH_MACH_THAT_BOT" width="100%"/> |
+| [Dán ảnh mặt trên mạch thật vào đây] | [Dán ảnh mặt dưới mạch thật vào đây] |
 
 ---
 
-## 🔌 System Architecture & Hardware Pinout
+## 🔌 Hardware Pinout
+
+| Pin | Connected To | Function |
+| :--- | :--- | :--- |
+| `RA0 – RA3` | `Q1 – Q4` (`2SC1815`) | 7-Segment Digit Select (`COM1–COM4`) |
+| `RB0` | `74HC595` Pin 11 (`SH_CP`) | Shift Register Clock |
+| `RB1`, `RB3` | `74HC595` Pin 14 (`DS`) | Serial Data (Left / Right Display) |
+| `RB2` | `74HC595` Pin 12 (`ST_CP`) | Latch Clock |
+| `RB4`, `RB5` | Pushbuttons (Internal Pull-up) | Interrupt Control (`RBIE`) |
+| `RC0 – RC2` | `D1, D3, D2` (`330Ω`) | Left Lane: Red, Yellow, Green |
+| `RC3 – RC5` | `D4, D5, D6` (`330Ω`) | Right Lane: Red, Yellow, Green |
+| `RD0`, `RD1` | `START` / `STOP` (`10kΩ`) | Manual Run / Pause |
+| `MCLR` | `RESET` (`10kΩ`) | Master Hardware Reset |
+
+---
+
+## ⏱️ Signal Timing (24s Cycle)
+
+| State | Left Lane (`RC0–2`) | Right Lane (`RC3–5`) | Duration |
+| :---: | :--- | :--- | :---: |
+| **1** | 🔴 Red (`12s → 03s`) | 🟢 Green (`10s → 01s`) | `10s` |
+| **2** | 🔴 Red (`02s → 01s`) | 🟡 Yellow (`02s → 01s`) | `2s` |
+| **3** | 🟢 Green (`10s → 01s`) | 🔴 Red (`12s → 03s`) | `10s` |
+| **4** | 🟡 Yellow (`02s → 01s`) | 🔴 Red (`02s → 01s`) | `2s` |
+
+---
+
+## 📂 Files & Quick Start
 
 ```text
-+-----------------------------------------------------------------------------+
-|                        PIC16F877A HARDWARE PINOUT MAP                       |
-+-------------------+-----------------------+---------------------------------+
-| PIC16F877A Pin    | Target Component      | Function / Signal               |
-+-------------------+-----------------------+---------------------------------+
-| RA0 - RA3         | Q1-Q4 (2SC1815 + 1k)  | 7-Seg Digit Select (COM1-COM4)  |
-| RB0               | U2, U3 Pin 11 (SH_CP) | 74HC595 Shift Register Clock    |
-| RB1 / RB3         | U2 / U3 Pin 14 (DS)   | Serial Data (Left / Right 7Seg) |
-| RB2               | U2, U3 Pin 12 (ST_CP) | 74HC595 Storage Latch Clock     |
-| RB4 / RB5         | External Buttons      | Interrupt-on-Change (RBIE)      |
-| RC0 - RC2         | D1, D3, D2 (+ 330R)   | Left Lane: Red, Yellow, Green   |
-| RC3 - RC5         | D4, D5, D6 (+ 330R)   | Right Lane: Red, Yellow, Green  |
-| RD0 / RD1         | START / STOP (+ 10k)  | Active-Low Manual Controls      |
-| MCLR (Pin 1)      | RESET (+ 10k Pull-up) | Hardware Master Reset           |
-| OSC1 / OSC2       | 4 MHz Crystal + 22pF  | System Clock (Tcy = 1 us)       |
-+-------------------+-----------------------+---------------------------------+
+├── main.s                                           # Doxygen-documented PIC-AS Assembly code
+├── Laptrinh_dengiaothong_Pic_phinal - Copy.pdsprj   # Proteus 8 schematic & PCB project
+└── README.md
 ```
 
----
-
-## ⏱️ Traffic Signal State Machine (24s Cycle)
-
-| Phase | Left Lane (`RC0–RC2`) | Right Lane (`RC3–RC5`) | `PORTC` Binary | Duration |
-| :---: | :--- | :--- | :---: | :---: |
-| **State 1** | 🔴 Red (`12s → 03s`) | 🟢 Green (`10s → 01s`) | `0b00100001` | `10 s` |
-| **State 2** | 🔴 Red (`02s → 01s`) | 🟡 Yellow (`02s → 01s`) | `0b00010001` | `2 s` |
-| **State 3** | 🟢 Green (`10s → 01s`) | 🔴 Red (`12s → 03s`) | `0b00001100` | `10 s` |
-| **State 4** | 🟡 Yellow (`02s → 01s`) | 🔴 Red (`02s → 01s`) | `0b00001010` | `2 s` |
-
----
-
-## 📂 Repository Structure
-
-```text
-├── main.s                                           # Doxygen-documented PIC-AS Assembly firmware
-├── Laptrinh_dengiaothong_Pic_phinal - Copy.pdsprj   # Proteus 8 schematic, PCB layout & 3D model
-└── README.md                                        # Project documentation
-```
-
----
-
-## 🛠️ Build & Simulation
-
-1. **Assemble Firmware:** Open `main.s` in **MPLAB X IDE** (`PIC16F877A`, **`PIC-AS`** toolchain) and build to generate the `.hex` file.
-2. **Run Simulation:** Open the `.pdsprj` file in **Proteus 8**, load the `.hex` binary into `U1` (`4 MHz`), run simulation, and press **`START`** (`RD0`) or toggle **`RB4`** to begin.
+1. **Build:** Compile `main.s` in **MPLAB X IDE** (`PIC16F877A`, `PIC-AS` toolchain) to generate the `.hex` file.
+2. **Run:** Load `.hex` into `U1` (`4 MHz`) in **Proteus 8**, start simulation, and press `START` (`RD0`) or `RB4`.
 
 ---
 
 ## 👤 Author
 
-**Võ Trần Thiên Tân** — Class `24TDH1`  
-Control Engineering & Automation, Faculty of Electrical Engineering  
-Da Nang University of Science and Technology (DUT)
+**Võ Trần Thiên Tân** — Class `24TDH1`, Faculty of Electrical Engineering, Da Nang University of Science and Technology (DUT)
