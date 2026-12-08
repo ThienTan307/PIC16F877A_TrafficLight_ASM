@@ -34,7 +34,8 @@ The `MAIN` routine runs a continuous 24-second, 4-phase traffic cycle timed by *
   - **Phase 4:** Left **YELLOW** (`2s`) – Right **RED** (`2s`), sets `Count = 2`.
 - **1-Second Hold & Countdown Loop:** Within each phase, `Delay_1s` holds the active traffic lights and scans the 7-segment displays for 1 second before decrementing. If `Count == 0` is **False (`Sai`)**, the loop repeats for the next second; once **True (`Đúng`)**, execution advances to the next phase and wraps from **Phase 4** back to **Phase 1**.
 ## ⚡ Interrupt Service Routine (`NGẮT` — Vector `0x0004`)
-<img width="1177" height="763" alt="image" src="https://github.com/user-attachments/assets/7b5ae0da-2086-4bce-bfe7-8039984147e4" />
+<img width="1063" height="767" alt="image" src="https://github.com/user-attachments/assets/005f8f13-07ce-49c3-a5a5-4950d626f3ec" />
+
 
 
 The Interrupt Service Routine (`ISR`) handles button debouncing and the **Timer0** timebase independently of the main display loop:
