@@ -22,7 +22,8 @@
 ---
 ## 🔀 Firmware Algorithm MAIN Flowchart
 
-<img width="1093" height="770" alt="image" src="https://github.com/user-attachments/assets/d9bd781f-c915-4df8-82ea-c2f7c84a029c" />
+<img width="1171" height="752" alt="image" src="https://github.com/user-attachments/assets/5fbf8fe5-97c0-4256-b82d-436be3b42604" />
+
 
 The `MAIN` routine runs a continuous 24-second, 4-phase traffic cycle timed by **Timer0** interrupts:
 
